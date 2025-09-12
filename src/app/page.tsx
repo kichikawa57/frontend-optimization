@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 
 const HeavyComponent = dynamic(() => import("@/components/HeavyComponent"), {
   loading: () => <p>Loading heavy component...</p>,
@@ -60,7 +61,7 @@ export default function Home() {
         >
           Go to Dynamic Page
         </a>
-        
+
         <a
           href="/heavy"
           style={{
@@ -75,7 +76,7 @@ export default function Home() {
         >
           🐌 Heavy Page
         </a>
-        
+
         <a
           href="/light"
           style={{
@@ -90,6 +91,8 @@ export default function Home() {
         >
           ⚡ Light Page
         </a>
+        <Link href="/prefetch01">Prefetch01</Link>
+        <Link href="/prefetch02">Prefetch02</Link>
       </div>
 
       {showHeavy && <HeavyComponent />}
